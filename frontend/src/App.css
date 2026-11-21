@@ -1,0 +1,24 @@
+.container {
+  height: 180vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.App {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.App::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url(./assets/background_large.svg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

@@ -1,5 +1,5 @@
 .container {
-  height: 180vh;
+  min-height: 50vh;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -9,7 +9,7 @@
 .App {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
+  min-height: 80vh;
 }
 
 .App::before {

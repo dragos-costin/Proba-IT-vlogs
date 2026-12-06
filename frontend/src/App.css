@@ -9,7 +9,7 @@
 .App {
   position: relative;
   isolation: isolate;
-  min-height: 80vh;
+  min-height: 100dvh;
 }
 
 .App::before {
@@ -17,8 +17,21 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: url(./assets/background_large.svg);
+  background-color: #FFFFFF;
+  background-image: url(./assets/background_small.svg);
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
   background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .App::before {
+    background-image: url(./assets/background_medium.svg);
+  }
+}
+
+@media (min-width: 1440px) {
+  .App::before {
+    background-image: url(./assets/background_large.svg);
+  }
 }

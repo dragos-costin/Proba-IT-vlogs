@@ -1,61 +1,179 @@
-.nav-wrapper{
+.nav-wrapper {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    vertical-align: middle;
     width: 100%;
-    height: 100px;
+    height: 4.75rem;
     box-sizing: border-box;
-    padding: 0 32px;
+    padding: 0 1.25rem;
     background-color: #2B4ED6;
-    border-bottom-left-radius: 25px;
-    border-bottom-right-radius: 25px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
 }
 
-
-
-.logo-wrapper{
+.logo-wrapper {
     display: flex;
-    vertical-align: middle;
     align-items: center;
-    gap: 2px;
+    gap: 0.25rem;
     color: #FFFFFF;
-    font-family: Montserrat Alternates;
+    font-family: "Montserrat Alternates", sans-serif;
     font-weight: 700;
-    font-style: Bold;
-    font-size: 30px;
-    line-height: 100%;
-    letter-spacing: 0%;
-}
-
-.nav-buttons-wrapper{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    gap: 10px;
-}
-
-.nav-buttons-wrapper button{
-    padding: 8px 12px;
-    font-family: Montserrat;
-    font-weight: 600;
-    font-style: SemiBold;
     font-size: 24px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color: #FFFFFF;
-    border: 2px solid transparent;
-    outline: none;
-    background: none;
-    cursor: pointer;
-    transition:all 0.3s ease;
+    line-height: 1;
 }
 
-.nav-buttons-wrapper button:hover{
-    border: 2px solid #FFFFFF;
+.logo-wrapper p {
+    margin: 0;
+}
+
+.logo-wrapper img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.85rem;
+    height: 1.3rem;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 0.2rem;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+}
+
+.nav-buttons-wrapper {
+    display: none;
+}
+
+.nav-buttons-wrapper.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    position: absolute;
+    top: 100%;
+    right: 1.25rem;
+    min-width: 176px;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    background-color: #2B4ED6;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+    z-index: 100;
+}
+
+.nav-buttons-wrapper button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 0.65rem 1.25rem;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    color: #FFFFFF;
+    border: 0.125rem solid transparent;
+    border-radius: 4px;
+    outline: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-buttons-wrapper button.active {
+    border: 0.125rem solid #FFFFFF;
     border-radius: 4px;
 }
 
-.nav-buttons-wrapper button:active{
-    transform:scale(0.95);
+.nav-buttons-wrapper button:hover {
+    border: 0.125rem solid #FFFFFF;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.nav-buttons-wrapper button:active {
+    transform: scale(0.95);
+}
+
+@media (min-width: 768px) {
+    .nav-wrapper {
+        height: 5.625rem;
+        padding: 0 1.75rem;
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+    }
+
+    .logo-wrapper {
+        font-size: 28px;
+    }
+
+    .logo-wrapper img {
+        width: 2.35rem;
+        height: 2.35rem;
+    }
+
+    .hamburger-btn {
+        display: none;
+    }
+
+    .nav-buttons-wrapper,
+    .nav-buttons-wrapper.open {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.75rem;
+        position: static;
+        min-width: 0;
+        padding: 0;
+        background-color: transparent;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .nav-buttons-wrapper button {
+        width: auto;
+        text-align: center;
+        padding: 0.5rem 0.85rem;
+        font-size: 20px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .nav-wrapper {
+        height: 6.25rem;
+        padding: 0 2rem;
+    }
+
+    .logo-wrapper {
+        font-size: 30px;
+    }
+
+    .logo-wrapper img {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .nav-buttons-wrapper,
+    .nav-buttons-wrapper.open {
+        gap: 1.25rem;
+    }
+
+    .nav-buttons-wrapper button {
+        padding: 0.6rem 1rem;
+        font-size: 24px;
+    }
 }

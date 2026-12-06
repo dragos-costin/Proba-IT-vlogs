@@ -1,16 +1,21 @@
 import "./input.css"
-export default function InputField(props){
 
-    const {type, text, image, setThing} = props; //vezi faza cu set things pentru input
+export default function InputField(props){
+    const { type, text, image, value, setThing } = props;
 
     const handleChange = (e) => {
         setThing(e.target.value);
     }
 
     return(
-        <div className="input-wrapper" id="input-text">
-            <img src={image} />
-            <input type={type}  placeholder={text} onChange={handleChange}></input>
+        <div className="input-wrapper">
+            <img src={image} alt={text} />
+            <input
+                type={type}
+                placeholder={text}
+                value={value ?? ""}
+                onChange={handleChange}
+            />
         </div>
     )
 }

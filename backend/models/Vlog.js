@@ -61,6 +61,11 @@ const postSchema = new mongoose.Schema(
             message: 'Video must be a valid HTTP or HTTPS URL',
       },
     },
+    publicId: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     placeholderPhoto: {
         type: String,
         trim: true,
@@ -112,6 +117,10 @@ postSchema.virtual('likeCount').get(function () {
 postSchema.virtual('commentCount').get(function () {
     return this.comments ? this.comments.length : 0;
 });
+
+// postSchema.index({ author: 1, createdAt: -1 });
+// postSchema.index({ tags: 1 });
+// postSchema.index({ createdAt: -1 });
 
 const Vlog = mongoose.model('Vlog', postSchema);
 export default Vlog;

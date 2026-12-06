@@ -2,11 +2,10 @@ import mongoose from 'mongoose'
 import express from 'express'
 import Vlog from '../models/Vlog.js'
 import User from '../models/User.js'
-import { protect } from '../auth/authJWT.js'
 
 const router = express.Router();
 
-router.get('/me', protect, async (req, res) => {
+router.get('/me', async (req, res) => {
   try {
     const vlogs = await Vlog.find({ author: req.user._id }).sort({ createdAt: -1 });
 
@@ -69,7 +68,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.patch('/me', protect, async (req, res) => {
+router.patch('/me', async (req, res) => {
   try {
     if (req.body?.email !== undefined) {
       return res.status(400).json({ error: 'Email cannot be changed' });
@@ -112,8 +111,7 @@ router.patch('/me', protect, async (req, res) => {
   }
 });
 
-// PATCH /api/users/me/password (Change password for logged-in user)
-router.patch('/me/password', protect, async (req, res) => {
+router.patch('/me/password', async (req, res) => {
   try {
     const { currentPassword, newPassword, confirmNewPassword } = req.body || {};
 
@@ -138,7 +136,6 @@ router.patch('/me/password', protect, async (req, res) => {
       return res.status(401).json({ error: 'Current password is incorrect' });
     }
 
-    // Assigning and calling .save() triggers validation and the bcrypt pre-save hook
     user.password = newPassword;
     await user.save();
 

@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.landing-page {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    overflow-x: clip;
+    box-sizing: border-box;
+}
+
+.landing-hero {
+    width: 100%;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFFFFF;
+    background-image: url(../../assets/background_small.svg);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+.landing-logo-wrapper {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2rem 1.25rem 6rem;
+    box-sizing: border-box;
+}
+
+.landing-logo-it {
+    width: 100%;
+    max-width: 110px;
+    height: auto;
+    object-fit: contain;
+}
+
+.landing-logo-text {
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    object-fit: contain;
+}
+
+.landing-banner {
+    width: 100%;
+    min-height: 92px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.75rem 1.5rem;
+    box-sizing: border-box;
+    background-color: #2B4ED6;
+    text-align: center;
+}
+
+.landing-banner p {
+    width: 100%;
+    max-width: 380px;
+    margin: 0;
+    color: #FFFFFF;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+.landing-bottom {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 360px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.landing-bottom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #FFFFFF;
+    background-image: url(../../assets/background_small.svg);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+    .landing-hero {
+        min-height: 580px;
+        background-image: url(../../assets/background_medium.svg);
+    }
+
+    .landing-logo-wrapper {
+        gap: 1rem;
+        padding: 2.5rem 2rem 8rem;
+    }
+
+    .landing-logo-it {
+        max-width: 155px;
+    }
+
+    .landing-logo-text {
+        max-width: 270px;
+    }
+
+    .landing-banner {
+        min-height: 120px;
+        padding: 2.25rem 2.5rem;
+    }
+
+    .landing-banner p {
+        max-width: 680px;
+        font-size: 36px;
+    }
+
+    .landing-bottom {
+        min-height: 480px;
+    }
+
+    .landing-bottom::before {
+        background-image: url(../../assets/background_medium.svg);
+    }
+}
+
+@media (min-width: 1440px) {
+    .landing-hero {
+        min-height: 680px;
+        background-image: url(../../assets/background_large.svg);
+    }
+
+    .landing-logo-wrapper {
+        gap: 1.25rem;
+        padding: 3rem 3rem 9.5rem;
+    }
+
+    .landing-logo-it {
+        max-width: 195px;
+    }
+
+    .landing-logo-text {
+        max-width: 340px;
+    }
+
+    .landing-banner {
+        min-height: 140px;
+        padding: 2.75rem 3rem;
+    }
+
+    .landing-banner p {
+        max-width: 860px;
+        font-size: 48px;
+    }
+
+    .landing-bottom {
+        min-height: 560px;
+    }
+
+    .landing-bottom::before {
+        background-image: url(../../assets/background_large.svg);
+    }
+}

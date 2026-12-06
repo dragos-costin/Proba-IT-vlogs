@@ -8,20 +8,24 @@ router.post('/register', async (req, res) => {
   try {
     const { fullName, phoneNumber, email, password, confirmPassword } = req.body || {};
 
-    if (password !== confirmPassword) {
+    if (!fullName || !phoneNumber || !email || !password || !confirmPassword) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    if (typeof password !== 'string' || password !== confirmPassword) {
       return res.status(400).json({ error: 'Passwords do not match' });
     }
 
     const newUser = await User.create({
-      fullName,
-      phoneNumber,
-      email,
+      fullName: String(fullName).trim(),
+      phoneNumber: String(phoneNumber).trim(),
+      email: String(email).trim().toLowerCase(),
       password,
     });
 
     const token = signToken(newUser._id);
 
-    res.status(201).json({
+    return res.status(201).json({
       token,
       user: {
         id: newUser._id,
@@ -30,9 +34,12 @@ router.post('/register', async (req, res) => {
         email: newUser.email,
         role: newUser.role,
         createdAt: newUser.createdAt,
+        subscribedTo: newUser.subscribedTo || [],
       },
     });
   } catch (error) {
+    console.error('Register error:', error);
+
     if (error.name === 'ValidationError') {
       const errors = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({ error: errors[0], errors });
@@ -43,11 +50,13 @@ router.post('/register', async (req, res) => {
       const message =
         duplicateField === 'phoneNumber'
           ? 'Phone number is already registered'
-          : 'Email is already registered';
+          : duplicateField === 'email'
+            ? 'Email is already registered'
+            : `Duplicate value for ${duplicateField || 'field'}`;
       return res.status(409).json({ error: message });
     }
 
-    res.status(500).json({ error: 'Server error during registration' });
+    return res.status(500).json({ error: error.message || 'Server error during registration' });
   }
 });
 
@@ -55,7 +64,7 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (!email || !password || typeof password !== 'string') {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
@@ -69,7 +78,7 @@ router.post('/login', async (req, res) => {
 
     const token = signToken(user._id);
 
-    res.status(200).json({
+    return res.status(200).json({
       token,
       user: {
         id: user._id,
@@ -78,10 +87,12 @@ router.post('/login', async (req, res) => {
         email: user.email,
         role: user.role,
         createdAt: user.createdAt,
+        subscribedTo: user.subscribedTo || [],
       },
     });
   } catch (error) {
-    res.status(500).json({ error: 'Server error during login' });
+    console.error('Login error:', error);
+    return res.status(500).json({ error: error.message || 'Server error during login' });
   }
 });
 

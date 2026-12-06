@@ -63,10 +63,16 @@ const userSchema = new mongoose.Schema(
     //     },
     //     },
     //     trebuie verificat cum limitiez/compresez imaginea
-    //     subscribers:{
-    //         type: mongoose.Schema.Types.ObjectId,       //ramane de vazut cum se implementeaza.
-    //         ref: 'User',
-    // },
+    subscribers: {
+        type: Number,
+        default: 0,
+    },
+    subscribedTo: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+        },
+    ],
     role: {
         type: String,
         enum: {

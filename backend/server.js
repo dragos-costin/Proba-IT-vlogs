@@ -3,7 +3,6 @@ import express from "express"
 import mongoose from "mongoose"
 import cors from "cors"
 import jwt from "jsonwebtoken"
-import User from "./models/User.js"
 import authRoutes from "./routes/authRoutes.js"
 import userRoutes from "./routes/userRoutes.js"
 import vlogRoutes from "./routes/vlogRoutes.js"
@@ -16,7 +15,7 @@ app.use(cors())
 app.use(express.json())
 
 app.use('/api/auth', authRoutes);
-app.use('/api/user', protect, userRoutes);
+app.use('/api/users', protect, userRoutes);
 app.use('/api/vlogs', protect, vlogRoutes);
 
 mongoose

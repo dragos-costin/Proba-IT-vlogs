@@ -135,3 +135,34 @@ html, body {
         font-size: 15px;
     }
 }
+
+.signup-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.signup-container.edit-profile-modal {
+    position: relative;
+}
+
+.edit-modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    border: none;
+    outline: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}

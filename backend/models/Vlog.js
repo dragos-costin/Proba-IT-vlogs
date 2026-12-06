@@ -118,9 +118,5 @@ postSchema.virtual('commentCount').get(function () {
     return this.comments ? this.comments.length : 0;
 });
 
-// postSchema.index({ author: 1, createdAt: -1 });
-// postSchema.index({ tags: 1 });
-// postSchema.index({ createdAt: -1 });
-
 const Vlog = mongoose.model('Vlog', postSchema);
 export default Vlog;

@@ -151,4 +151,48 @@ router.patch('/me/password', async (req, res) => {
   }
 });
 
+router.post("/:id/subscribe", async (req, res) => {
+    try {
+        const targetUserId = req.params.id
+        const currentUserId = req.user._id || req.user.id
+
+        if (String(targetUserId) === String(currentUserId)) {
+            return res.status(400).json({ error: "You cannot subscribe to yourself." })
+        }
+
+        const [targetUser, currentUser] = await Promise.all([
+            User.findById(targetUserId),
+            User.findById(currentUserId),
+        ])
+
+        if (!targetUser || !currentUser) {
+            return res.status(404).json({ error: "User not found." })
+        }
+
+        const alreadySubscribed = (currentUser.subscribedTo || []).some(
+            (id) => String(id) === String(targetUserId)
+        )
+
+        if (alreadySubscribed) {
+            currentUser.subscribedTo = currentUser.subscribedTo.filter(
+                (id) => String(id) !== String(targetUserId)
+            )
+            targetUser.subscribers = Math.max(0, (targetUser.subscribers || 0) - 1)
+        } else {
+            currentUser.subscribedTo.push(targetUser._id)
+            targetUser.subscribers = (targetUser.subscribers || 0) + 1
+        }
+
+        await Promise.all([currentUser.save(), targetUser.save()])
+
+        res.json({
+            subscribed: !alreadySubscribed,
+            subscribers: targetUser.subscribers,
+            subscribedTo: currentUser.subscribedTo,
+        })
+    } catch (err) {
+        res.status(500).json({ error: "Could not update subscription." })
+    }
+})
+
 export default router;

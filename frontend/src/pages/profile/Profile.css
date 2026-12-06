@@ -1,0 +1,681 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.profile-page {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+.profile-container {
+    width: calc(100% - 2rem);
+    max-width: 400px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #2B4ED6;
+    border-radius: 38px;
+    box-shadow: 0 0.25rem 0.625rem 0.4rem #00000040;
+    padding: 1.5rem 1.25rem 2rem;
+    margin-bottom: 0.75rem;
+    box-sizing: border-box;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+.profile-avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.profile-avatar img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.profile-info h1 {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #FFFFFF;
+    word-break: break-word;
+}
+
+.profile-meta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.profile-meta-row span {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.dark-pill-btn {
+    border: none;
+    outline: none;
+    background-color: #3B3B3B;
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 0.5rem 1.1rem;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    white-space: nowrap;
+}
+
+.dark-pill-btn:hover {
+    opacity: 0.92;
+}
+
+.dark-pill-btn:active {
+    transform: scale(0.98);
+}
+
+.dark-pill-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profile-divider {
+    width: 100%;
+    border-bottom: 0.08rem solid rgba(255, 255, 255, 0.65);
+    margin-bottom: 1.25rem;
+}
+
+.profile-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.toolbar-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.toolbar-create-btn {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+}
+
+.tag-filter-bar {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    width: 100%;
+    max-width: 165px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #3B3B3B;
+    border-radius: 15px;
+    padding: 0.45rem 0.75rem;
+    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.tag-filter-bar svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.tag-filter-bar input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.tag-filter-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.clear-filter-btn {
+    border: none;
+    outline: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+}
+
+.profile-status-text {
+    margin: 2rem 0;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+.profile-status-error {
+    margin: 1rem 0;
+    text-align: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #FF5C5C;
+}
+
+.vlogs-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.vlog-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.vlog-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #D9D9D9;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.vlog-thumbnail img,
+.vlog-thumbnail video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thumbnail-play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.12);
+    transition: background-color 0.2s ease;
+}
+
+.vlog-thumbnail:hover .thumbnail-play-icon {
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.thumbnail-play-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: #322E33;
+    stroke-width: 1.6;
+}
+
+.vlog-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.vlog-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.vlog-card-title {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.2;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vlog-card-views {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.vlog-card-views svg {
+    width: 0.55rem;
+    height: 0.55rem;
+    fill: #FFFFFF;
+}
+
+.vlog-dots-btn {
+    border: none;
+    outline: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0 0.25rem;
+    cursor: pointer;
+}
+
+.profile-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.profile-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background-color: #2B4ED6;
+    border-radius: 25px;
+    box-shadow: 0 0.35rem 1.25rem 0.4rem rgba(0, 0, 0, 0.4);
+    padding: 2.5rem 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-sizing: border-box;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 0.85rem;
+    right: 1.15rem;
+    border: none;
+    outline: none;
+    background: none;
+    color: #000000;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.modal-left-panel {
+    width: 100%;
+    min-height: 180px;
+    background-color: #365CF5;
+    border: 0.08rem solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.upload-preview-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    box-sizing: border-box;
+}
+
+.upload-preview-wrapper video,
+.preview-player-box video {
+    width: 100%;
+    max-height: 210px;
+    border-radius: 14px;
+    background-color: #000000;
+    display: block;
+}
+
+.upload-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0.08rem solid #FFFFFF;
+    border-radius: 15px;
+    padding: 0.5rem 1.15rem;
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.upload-outline-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.upload-outline-btn svg {
+    width: 1rem;
+    height: 1rem;
+    fill: #FFFFFF;
+}
+
+.modal-right-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.modal-field-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 0.08rem solid rgba(255, 255, 255, 0.65);
+    padding-bottom: 0.45rem;
+}
+
+.modal-field-row label {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+}
+
+.profile-modal-card .modal-field-row input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #FFFFFF;
+}
+
+.profile-modal-card .modal-field-row input:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+
+.profile-modal-card .modal-field-row input::placeholder {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-actions-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.modal-dual-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.modal-submit-btn {
+    font-size: 15px;
+    padding: 0.65rem 1.75rem;
+}
+
+.modal-error-text {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: #FF5C5C;
+    text-align: center;
+}
+
+.modal-success-text {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    color: #5CFF8A;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .profile-container {
+        width: calc(100% - 4rem);
+        max-width: 960px;
+        border-radius: 38px;
+        padding: 2rem 2.25rem 2.5rem;
+    }
+
+    .profile-header {
+        gap: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .profile-avatar {
+        width: 6.5rem;
+        height: 6.5rem;
+    }
+
+    .profile-avatar img {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .profile-info h1 {
+        font-size: 28px;
+    }
+
+    .profile-meta-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .profile-meta-row span {
+        font-size: 15px;
+    }
+
+    .dark-pill-btn {
+        font-size: 14px;
+        padding: 0.55rem 1.5rem;
+    }
+
+    .toolbar-title {
+        font-size: 24px;
+    }
+
+    .tag-filter-bar {
+        max-width: 220px;
+        padding: 0.5rem 0.9rem;
+    }
+
+    .tag-filter-bar input {
+        font-size: 14px;
+    }
+
+    .vlogs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+
+    .vlog-card-title {
+        font-size: 14px;
+    }
+
+    .vlog-card-views {
+        font-size: 12px;
+    }
+
+    .profile-modal-card {
+        width: calc(100% - 4rem);
+        max-width: 760px;
+        flex-direction: row;
+        align-items: center;
+        padding: 2.5rem 2.25rem;
+        gap: 2.25rem;
+    }
+
+    .modal-left-panel {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        min-height: 250px;
+    }
+
+    .modal-right-panel {
+        flex: 1.2;
+        width: auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1440px) {
+    .profile-container {
+        width: calc(100% - 8rem);
+        max-width: 1420px;
+        border-radius: 25px;
+        padding: 2.5rem 3.25rem 3rem;
+    }
+
+    .profile-header {
+        gap: 2rem;
+        padding-bottom: 1.75rem;
+    }
+
+    .profile-avatar {
+        width: 7.5rem;
+        height: 7.5rem;
+    }
+
+    .profile-avatar img {
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+
+    .profile-info h1 {
+        font-size: 34px;
+    }
+
+    .profile-meta-row span {
+        font-size: 16px;
+    }
+
+    .dark-pill-btn {
+        font-size: 15px;
+        padding: 0.6rem 1.85rem;
+    }
+
+    .profile-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .toolbar-title {
+        font-size: 28px;
+    }
+
+    .tag-filter-bar {
+        max-width: 260px;
+    }
+
+    .vlogs-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.25rem;
+    }
+
+    .vlog-card-title {
+        font-size: 15px;
+    }
+
+    .profile-modal-card {
+        max-width: 860px;
+        padding: 3rem 2.75rem 2.5rem;
+        gap: 2.5rem;
+    }
+
+    .modal-left-panel {
+        min-height: 280px;
+    }
+}

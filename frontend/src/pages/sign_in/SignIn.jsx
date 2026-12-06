@@ -49,7 +49,7 @@ export default function SignInPage({ onNavigate }) {
             localStorage.setItem("user", JSON.stringify(data.user))
 
             if (onNavigate) {
-                onNavigate("login")
+                onNavigate("landing")
             }
         } catch (err) {
             setError("Cannot connect to server. Make sure the backend is running on port 3000.")
@@ -84,10 +84,6 @@ export default function SignInPage({ onNavigate }) {
         onNavigate?.("login")
     }
 
-    const handleLogoClick = () => {
-    onNavigate?.(localStorage.getItem("token") ? "feed" : "landing")
-    }
-
     return (
         <div className="singin-page">
             <Navbar
@@ -95,7 +91,7 @@ export default function SignInPage({ onNavigate }) {
                 button2={'Login'}
                 button3={'Register'}
                 activeButton={'Login'}
-                onLogoClick={handleLogoClick}
+                onLogoClick={() => onNavigate?.("landing")}
                 onClick1={() => onNavigate?.("feed")}
                 onClick2={resetToSignIn}
                 onClick3={() => onNavigate?.("register")}

@@ -3,6 +3,8 @@ import './App.css'
 import SignUpPage from "./pages/sign_up/SignUp.jsx"
 import SignInPage from "./pages/sign_in/SignIn.jsx"
 import LandingPage from "./pages/landing/Landing.jsx"
+import ProfilePage from "./pages/profile/Profile.jsx"
+import FeedPage from "./pages/feed/Feed.jsx"
 
 export default function App() {
     const [page, setPage] = useState("landing")
@@ -19,23 +21,13 @@ export default function App() {
 
             {page === "register" && <SignUpPage onNavigate={setPage} />}
 
+            {page === "edit-profile" && <SignUpPage onNavigate={setPage} isEditMode={true} />}
+            
             {page === "login" && <SignInPage onNavigate={setPage} />}
 
-                {page === "feed" && (
-                    <div>
-                        <p>Main vlogs page placeholder</p>
-                        <button onClick={() => setPage("landing")}>Landing</button>
-                        <button onClick={handleLogout}>Logout</button>
-                    </div>
-                )}
+            {page === "feed" && <FeedPage onNavigate={setPage} />}
 
-                {page === "profile" && (
-                    <div>
-                        <p>Profile page placeholder</p>
-                        <button onClick={() => setPage("feed")}>Vlogs</button>
-                        <button onClick={handleLogout}>Logout</button>
-                    </div>
-                )}
+                {page === "profile" && <ProfilePage onNavigate={setPage} />}
         </div>
     )
 }

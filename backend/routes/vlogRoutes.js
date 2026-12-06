@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import Vlog from '../models/Vlog.js';
 import cloudinary from '../config/cloudinary.js';
 import { generateUploadSignature } from '../config/cloudinary.js';
+import { deleteVideo } from '../config/cloudinary.js';
 
 const router = express.Router();
 
@@ -93,7 +94,7 @@ router.get('/', async (req, res) => {
         .sort(sortOption)
         .skip(skip)
         .limit(limitNum)
-        .populate('author', 'fullName role'),
+        .populate('author', 'fullName role subscribers'),
       Vlog.countDocuments(filter),
     ]);
 
@@ -125,7 +126,7 @@ router.get('/:id', async (req, res) => {
       { $inc: { views: 1 } },
       { new: true }
     )
-      .populate('author', 'fullName role')
+      .populate('author', 'fullName role subscribers')
       .populate('comments.user', 'fullName');
 
     if (!vlog) {

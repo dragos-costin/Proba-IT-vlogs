@@ -6,6 +6,7 @@ import ProfileToolbar from "./components/ProfileToolbar.jsx";
 import ProfileVlogCard from "./components/ProfileVlogCard.jsx";
 import CreateVlogModal from "./components/CreateVlogModal.jsx";
 import EditVlogModal from "./components/EditVlogModal.jsx";
+import hashtagIcon from "../../assets/hashtag.svg";
 import { getStoredUser, apiRequest } from "./utilities/profileHelper.js";
 import "./Profile.css";
 

@@ -16,9 +16,12 @@ export default function ProfileToolbar({
       <h2 className="toolbar-title">My Vlogs</h2>
 
       <div className="tag-filter-bar">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
-        </svg>
+        <img
+          src={hashtagIcon}
+          alt=""
+          className="profile-filter-icon"
+          aria-hidden="true"
+        />
         <input
           type="text"
           placeholder="Filter by tag..."

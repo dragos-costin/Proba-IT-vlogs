@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { uploadVlogWithCloudinary } from "../utilities/profileHelper.js";
+import clipIcon from "../../assets/clip.svg";
 
 export default function CreateVlogModal({ token, onClose, onVlogCreated }) {
   const [videoFile, setVideoFile] = useState(null);
@@ -91,9 +92,12 @@ export default function CreateVlogModal({ token, onClose, onVlogCreated }) {
             </div>
           ) : (
             <label className="upload-outline-btn">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6h-1.5v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z" />
-              </svg>
+             <img
+                src={clipIcon}
+                alt=""
+                className="upload-btn-icon"
+                aria-hidden="true"
+              />
               Upload video
               <input
                 type="file"

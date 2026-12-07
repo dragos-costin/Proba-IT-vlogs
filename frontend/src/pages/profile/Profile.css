@@ -520,6 +520,20 @@
   text-align: center;
 }
 
+.profile-filter-icon {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.upload-btn-icon {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 @media (min-width: 768px) {
   .profile-container {
     width: calc(100% - 4rem);

@@ -1,3 +1,5 @@
+import hashtagIcon from "../../../assets/hashtag.svg";
+
 export default function ProfileToolbar({
   tagFilter,
   onTagFilterChange,

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { uploadVlogWithCloudinary } from "../utilities/profileHelper.js";
-import clipIcon from "../../assets/clip.svg";
+import clipIcon from "../../../assets/clip.svg";
 
 export default function CreateVlogModal({ token, onClose, onVlogCreated }) {
   const [videoFile, setVideoFile] = useState(null);

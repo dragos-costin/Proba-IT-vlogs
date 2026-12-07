@@ -1,247 +1,249 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 .singin-page {
-    width: 100%;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    box-sizing: border-box;
-    overflow-x: clip;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  box-sizing: border-box;
+  overflow-x: clip;
 }
 
 .signin-container {
-    width: calc(100% - 2rem);
-    max-width: 400px;
-    height: auto;
-    box-sizing: border-box;
-    padding: 1.75rem 1.25rem 1.5rem;
-    border-radius: 20px;
-    background-color: #2B4ED6;
-    box-shadow: 0 0.25rem 0.625rem 0.4rem #00000040;
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: max-width 0.3s ease, padding 0.3s ease;
+  width: calc(100% - 2rem);
+  max-width: 400px;
+  height: auto;
+  box-sizing: border-box;
+  padding: 1.75rem 1.25rem 1.5rem;
+  border-radius: 20px;
+  background-color: #2b4ed6;
+  box-shadow: 0 0.25rem 0.625rem 0.4rem #00000040;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    max-width 0.3s ease,
+    padding 0.3s ease;
 }
 
 .signin-container.forgot-mode {
-    padding: 2rem 1.25rem 1.75rem;
+  padding: 2rem 1.25rem 1.75rem;
 }
 
 .signin-container .title-wrapper {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 1.2;
-    text-align: center;
-    color: #FFFFFF;
-    margin: 0 0 1.5rem 0;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
 }
 
 .signin-container .title-wrapper p {
-    margin: 0;
+  margin: 0;
 }
 
 .signin-container .inputs-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .signin-container .button-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 0.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 0.5rem;
 }
 
 .signin-container .button-wrapper button {
-    margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .signin-container .error-message {
-    width: 100%;
-    max-width: 352px;
-    margin: 0.25rem 0 0 0;
-    padding: 0;
-    background: none;
-    border: none;
-    color: #FF5C5C;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    font-size: 13px;
-    line-height: 1.3;
-    text-align: center;
+  width: 100%;
+  max-width: 352px;
+  margin: 0.25rem 0 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #ff5c5c;
+  font-family: "Montserrat";
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
 }
 
 .signin-container .success-message {
-    width: 100%;
-    max-width: 352px;
-    margin: 0.25rem 0 0 0;
-    padding: 0;
-    background: none;
-    border: none;
-    color: #5CFF8A;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    font-size: 13px;
-    line-height: 1.3;
-    text-align: center;
+  width: 100%;
+  max-width: 352px;
+  margin: 0.25rem 0 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #5cff8a;
+  font-family: "Montserrat";
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
 }
 
 .forgot-button-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.25rem;
 }
 
 .forgot-button-wrapper button {
-    border: none;
-    outline: none;
-    background: none;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.2;
-    text-decoration: underline;
-    text-decoration-style: solid;
-    color: #FFFFFF;
-    cursor: pointer;
-    padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
 }
 
 .signup-button-wrapper {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.2;
-    text-align: center;
-    color: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 1rem;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1rem;
 }
 
 .signup-button-wrapper p {
-    margin: 0;
+  margin: 0;
 }
 
 .signup-button-wrapper p button {
-    border: none;
-    outline: none;
-    background: none;
-    text-decoration: underline;
-    text-decoration-style: solid;
-    text-decoration-skip-ink: auto;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.2;
-    text-align: center;
-    color: #4563de;
-    cursor: pointer;
-    padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: #4563de;
+  cursor: pointer;
+  padding: 0;
 }
 
 @media (min-width: 768px) {
-    .signin-container {
-        width: 100%;
-        max-width: 560px;
-        padding: 2.25rem 2rem 2rem;
-        border-radius: 25px;
-    }
+  .signin-container {
+    width: 100%;
+    max-width: 560px;
+    padding: 2.25rem 2rem 2rem;
+    border-radius: 25px;
+  }
 
-    .signin-container.forgot-mode {
-        padding: 2.75rem 2rem 2.25rem;
-    }
+  .signin-container.forgot-mode {
+    padding: 2.75rem 2rem 2.25rem;
+  }
 
-    .signin-container .title-wrapper {
-        font-size: 30px;
-        margin-bottom: 2rem;
-    }
+  .signin-container .title-wrapper {
+    font-size: 30px;
+    margin-bottom: 2rem;
+  }
 
-    .signin-container .inputs-wrapper {
-        gap: 1.75rem;
-    }
+  .signin-container .inputs-wrapper {
+    gap: 1.75rem;
+  }
 
-    .signin-container .button-wrapper {
-        padding-top: 1rem;
-    }
+  .signin-container .button-wrapper {
+    padding-top: 1rem;
+  }
 
-    .signin-container .button-wrapper button {
-        margin-bottom: 0.75rem;
-    }
+  .signin-container .button-wrapper button {
+    margin-bottom: 0.75rem;
+  }
 
-    .signin-container .error-message,
-    .signin-container .success-message {
-        max-width: 448px;
-        font-size: 14px;
-    }
+  .signin-container .error-message,
+  .signin-container .success-message {
+    max-width: 448px;
+    font-size: 14px;
+  }
 
-    .forgot-button-wrapper {
-        padding-top: 2rem;
-    }
+  .forgot-button-wrapper {
+    padding-top: 2rem;
+  }
 
-    .forgot-button-wrapper button,
-    .signup-button-wrapper,
-    .signup-button-wrapper p button {
-        font-size: 18px;
-    }
+  .forgot-button-wrapper button,
+  .signup-button-wrapper,
+  .signup-button-wrapper p button {
+    font-size: 18px;
+  }
 
-    .signup-button-wrapper {
-        padding-top: 1.5rem;
-    }
+  .signup-button-wrapper {
+    padding-top: 1.5rem;
+  }
 }
 
 @media (min-width: 1440px) {
-    .signin-container {
-        max-width: 703px;
-        padding: 2.75rem 2.5rem 2.5rem;
-    }
+  .signin-container {
+    max-width: 703px;
+    padding: 2.75rem 2.5rem 2.5rem;
+  }
 
-    .signin-container.forgot-mode {
-        padding: 3.5rem 2.5rem 2.75rem;
-    }
+  .signin-container.forgot-mode {
+    padding: 3.5rem 2.5rem 2.75rem;
+  }
 
-    .signin-container .title-wrapper {
-        font-size: 36px;
-        margin-bottom: 2.5rem;
-    }
+  .signin-container .title-wrapper {
+    font-size: 36px;
+    margin-bottom: 2.5rem;
+  }
 
-    .signin-container .inputs-wrapper {
-        gap: 2.2rem;
-    }
+  .signin-container .inputs-wrapper {
+    gap: 2.2rem;
+  }
 
-    .signin-container .button-wrapper {
-        padding-top: 1.5rem;
-    }
+  .signin-container .button-wrapper {
+    padding-top: 1.5rem;
+  }
 
-    .signin-container .button-wrapper button {
-        margin-bottom: 1rem;
-    }
+  .signin-container .button-wrapper button {
+    margin-bottom: 1rem;
+  }
 
-    .signin-container .error-message,
-    .signin-container .success-message {
-        max-width: 544px;
-        font-size: 15px;
-    }
+  .signin-container .error-message,
+  .signin-container .success-message {
+    max-width: 544px;
+    font-size: 15px;
+  }
 
-    .forgot-button-wrapper {
-        padding-top: 2.75rem;
-    }
+  .forgot-button-wrapper {
+    padding-top: 2.75rem;
+  }
 
-    .signup-button-wrapper {
-        padding-top: 1.875rem;
-    }
+  .signup-button-wrapper {
+    padding-top: 1.875rem;
+  }
 }

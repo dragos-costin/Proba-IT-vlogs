@@ -1,10 +1,10 @@
-import { v2 as cloudinary } from 'cloudinary';
+import { v2 as cloudinary } from "cloudinary";
 import "dotenv/config";
 cloudinary.config({
   secure: true,
 });
 
-export const generateUploadSignature = (folder = 'vlogs') => {
+export const generateUploadSignature = (folder = "vlogs") => {
   const timestamp = Math.round(Date.now() / 1000);
 
   const {
@@ -14,12 +14,12 @@ export const generateUploadSignature = (folder = 'vlogs') => {
   } = cloudinary.config();
 
   if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error('Cloudinary credentials are not configured');
+    throw new Error("Cloudinary credentials are not configured");
   }
 
   const signature = cloudinary.utils.api_sign_request(
     { timestamp, folder },
-    apiSecret
+    apiSecret,
   );
 
   return {
@@ -35,7 +35,7 @@ export const deleteVideo = async (publicId) => {
   if (!publicId) return null;
 
   return cloudinary.uploader.destroy(publicId, {
-    resource_type: 'video',
+    resource_type: "video",
     invalidate: true,
   });
 };

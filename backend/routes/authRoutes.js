@@ -1,19 +1,20 @@
-import express from 'express';
-import User from '../models/User.js';
-import { signToken } from '../auth/authJWT.js';
+import express from "express";
+import User from "../models/User.js";
+import { signToken } from "../auth/authJWT.js";
 
 const router = express.Router();
 
-router.post('/register', async (req, res) => {
+router.post("/register", async (req, res) => {
   try {
-    const { fullName, phoneNumber, email, password, confirmPassword } = req.body || {};
+    const { fullName, phoneNumber, email, password, confirmPassword } =
+      req.body || {};
 
     if (!fullName || !phoneNumber || !email || !password || !confirmPassword) {
-      return res.status(400).json({ error: 'All fields are required' });
+      return res.status(400).json({ error: "All fields are required" });
     }
 
-    if (typeof password !== 'string' || password !== confirmPassword) {
-      return res.status(400).json({ error: 'Passwords do not match' });
+    if (typeof password !== "string" || password !== confirmPassword) {
+      return res.status(400).json({ error: "Passwords do not match" });
     }
 
     const newUser = await User.create({
@@ -38,42 +39,48 @@ router.post('/register', async (req, res) => {
       },
     });
   } catch (error) {
-    console.error('Register error:', error);
+    console.error("Register error:", error);
 
-    if (error.name === 'ValidationError') {
+    if (error.name === "ValidationError") {
       const errors = Object.values(error.errors).map((err) => err.message);
       return res.status(400).json({ error: errors[0], errors });
     }
 
     if (error.code === 11000) {
-      const duplicateField = Object.keys(error.keyPattern || error.keyValue || {})[0];
+      const duplicateField = Object.keys(
+        error.keyPattern || error.keyValue || {},
+      )[0];
       const message =
-        duplicateField === 'phoneNumber'
-          ? 'Phone number is already registered'
-          : duplicateField === 'email'
-            ? 'Email is already registered'
-            : `Duplicate value for ${duplicateField || 'field'}`;
+        duplicateField === "phoneNumber"
+          ? "Phone number is already registered"
+          : duplicateField === "email"
+            ? "Email is already registered"
+            : `Duplicate value for ${duplicateField || "field"}`;
       return res.status(409).json({ error: message });
     }
 
-    return res.status(500).json({ error: error.message || 'Server error during registration' });
+    return res
+      .status(500)
+      .json({ error: error.message || "Server error during registration" });
   }
 });
 
-router.post('/login', async (req, res) => {
+router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body || {};
 
-    if (!email || !password || typeof password !== 'string') {
-      return res.status(400).json({ error: 'Email and password are required' });
+    if (!email || !password || typeof password !== "string") {
+      return res.status(400).json({ error: "Email and password are required" });
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
 
-    const user = await User.findOne({ email: normalizedEmail }).select('+password');
+    const user = await User.findOne({ email: normalizedEmail }).select(
+      "+password",
+    );
 
     if (!user || !(await user.comparePassword(password))) {
-      return res.status(401).json({ error: 'Invalid email or password' });
+      return res.status(401).json({ error: "Invalid email or password" });
     }
 
     const token = signToken(user._id);
@@ -91,8 +98,10 @@ router.post('/login', async (req, res) => {
       },
     });
   } catch (error) {
-    console.error('Login error:', error);
-    return res.status(500).json({ error: error.message || 'Server error during login' });
+    console.error("Login error:", error);
+    return res
+      .status(500)
+      .json({ error: error.message || "Server error during login" });
   }
 });
 

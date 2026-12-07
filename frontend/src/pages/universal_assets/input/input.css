@@ -1,127 +1,127 @@
 .input-wrapper {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    border-bottom: 0.1rem solid #FFFFFF;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 352px;
-    min-height: 52px;
-    gap: 0.75rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 0.1rem solid #ffffff;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 352px;
+  min-height: 52px;
+  gap: 0.75rem;
 }
 
 .input-wrapper img {
-    width: 1.75rem;
-    height: 1.75rem;
-    flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
 }
 
 .input-wrapper input {
-    flex: 1;
-    width: 100%;
-    height: 2.5rem;
-    background: none;
-    border: none;
-    outline: none;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    font-size: 15px;
-    line-height: 1;
-    color: #FFFFFF;
+  flex: 1;
+  width: 100%;
+  height: 2.5rem;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: "Montserrat";
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  color: #ffffff;
 }
 
 .input-wrapper input::placeholder {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 500;
-    font-size: 15px;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.85);
+  font-family: "Montserrat";
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .button-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .button-wrapper button {
-    width: 100%;
-    max-width: 272px;
-    height: 3.5rem;
-    font-family: "Montserrat", sans-serif;
-    font-weight: 700;
-    font-size: 22px;
-    line-height: 1;
-    color: #FFFFFF;
-    background-color: #322E33;
-    border: none;
-    box-shadow: 0.25rem 0.5rem 0.625rem 0 #00000026;
-    padding: 0.65rem 1.25rem;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-top: 2rem;
-    margin-bottom: 2.5rem;
+  width: 100%;
+  max-width: 272px;
+  height: 3.5rem;
+  font-family: "Montserrat";
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  color: #ffffff;
+  background-color: #322e33;
+  border: none;
+  box-shadow: 0.25rem 0.5rem 0.625rem 0 #00000026;
+  padding: 0.65rem 1.25rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .button-wrapper button:hover {
-    background-color: #0f1d57;
+  background-color: #0f1d57;
 }
 
 .button-wrapper button:active {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
 @media (min-width: 768px) {
-    .input-wrapper {
-        max-width: 448px;
-        min-height: 56px;
-        gap: 1rem;
-    }
+  .input-wrapper {
+    max-width: 448px;
+    min-height: 56px;
+    gap: 1rem;
+  }
 
-    .input-wrapper img {
-        width: 2.25rem;
-        height: 2.25rem;
-    }
+  .input-wrapper img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 
-    .input-wrapper input,
-    .input-wrapper input::placeholder {
-        font-size: 16px;
-    }
+  .input-wrapper input,
+  .input-wrapper input::placeholder {
+    font-size: 16px;
+  }
 
-    .button-wrapper button {
-        max-width: 320px;
-        height: 4.125rem;
-        font-size: 28px;
-        margin-top: 3rem;
-        margin-bottom: 3.5rem;
-    }
+  .button-wrapper button {
+    max-width: 320px;
+    height: 4.125rem;
+    font-size: 28px;
+    margin-top: 3rem;
+    margin-bottom: 3.5rem;
+  }
 }
 
 @media (min-width: 1440px) {
-    .input-wrapper {
-        max-width: 544px;
-        min-height: 60px;
-        gap: 1.125rem;
-    }
+  .input-wrapper {
+    max-width: 544px;
+    min-height: 60px;
+    gap: 1.125rem;
+  }
 
-    .input-wrapper img {
-        width: 2.75rem;
-        height: 2.75rem;
-    }
+  .input-wrapper img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 
-    .input-wrapper input,
-    .input-wrapper input::placeholder {
-        font-size: 16px;
-    }
+  .input-wrapper input,
+  .input-wrapper input::placeholder {
+    font-size: 16px;
+  }
 
-    .button-wrapper button {
-        max-width: 344px;
-        height: 4.625rem;
-        font-size: 36px;
-        margin-top: 4rem;
-        margin-bottom: 5rem;
-    }
+  .button-wrapper button {
+    max-width: 344px;
+    height: 4.625rem;
+    font-size: 36px;
+    margin-top: 4rem;
+    margin-bottom: 5rem;
+  }
 }

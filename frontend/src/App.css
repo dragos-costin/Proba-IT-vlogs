@@ -17,7 +17,7 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   background-image: url(./assets/background_small.svg);
   background-size: cover;
   background-position: center bottom;
